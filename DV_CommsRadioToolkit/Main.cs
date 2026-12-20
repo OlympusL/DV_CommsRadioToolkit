@@ -1,5 +1,6 @@
 ﻿using HarmonyLib;
 using System;
+using UnityEngine;
 using UnityModManagerNet;
 
 namespace DV_CommsRadioToolkit
@@ -9,6 +10,10 @@ namespace DV_CommsRadioToolkit
     {
         public static UnityModManager.ModEntry? mod;
         public static Settings settings = new Settings();
+
+		public static bool DisableCrewVehicleSpawn => true;
+		public static bool DisableClearingBehaviour => true;
+		public static bool DisableDirectJunctionSwitchingBehaviour => true;
 
         static public bool Load(UnityModManager.ModEntry modEntry)
         {
@@ -32,17 +37,19 @@ namespace DV_CommsRadioToolkit
 
         private static void OnGUI(UnityModManager.ModEntry modEntry)
         {
-			settings.DisableCrewVehicleSpawn = UnityEngine.GUILayout.Toggle(
+			bool previousState = GUI.enabled;
+			GUI.enabled = false;
+			UnityEngine.GUILayout.Toggle(
 				settings.DisableCrewVehicleSpawn,
 				"Disable crew vehicle spawning menu"
 			);
-			settings.DisableClearingBehaviour = UnityEngine.GUILayout.Toggle(
+			UnityEngine.GUILayout.Toggle(
 				settings.DisableClearingBehaviour,
 				"Disable radio clearing"
 			);
-			settings.DisableDirectJunctionSwitchingBehaviour = UnityEngine.GUILayout.Toggle(
+			 UnityEngine.GUILayout.Toggle(
 				settings.DisableDirectJunctionSwitchingBehaviour,
-				"Disable direct radio junction switching behaviour"
+				"Disable direct `radio junction switching behaviour"
 			);
             settings.Draw();
         }
@@ -65,11 +72,13 @@ namespace DV_CommsRadioToolkit
 				{
 					modEntry.Logger.LogException("[DV_CommsRadioToolkit] Failed to apply patches:", e);
 					harmony.UnpatchAll(modEntry.Info.Id);
+					return false;
 				}
             }
             else
             {
-				harmony.UnpatchAll(modEntry.Info.Id);
+				// harmony.UnpatchAll(modEntry.Info.Id);
+				modEntry.Logger.Log("Cheese detected! This mod cannot be disabled at runtime!");
 				return false;
             }
             return true;
