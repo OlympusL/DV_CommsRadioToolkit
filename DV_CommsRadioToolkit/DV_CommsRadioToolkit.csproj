@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
-		<AssemblyName>MOD_NAME</AssemblyName>
+		<AssemblyName>DV_CommsRadioToolkit</AssemblyName>
 		<TargetFramework>net48</TargetFramework>
 		<LangVersion>latest</LangVersion>
 		<Nullable>enable</Nullable>
@@ -9,18 +9,21 @@
 
 	<!-- Derail Valley -->
 	<ItemGroup>
-		<Reference Include="Assembly-CSharp"/>
+		<Reference Include="Assembly-CSharp" Publicize="true"/>
 	</ItemGroup>
 
 	<!-- Unity -->
 	<ItemGroup>
 		<Reference Include="UnityEngine"/>
 		<Reference Include="UnityEngine.CoreModule"/>
+		<Reference Include="UnityEngine.IMGUIModule">
+			<Private>false</Private>
+		</Reference>
 	</ItemGroup>
 
 	<!-- Mod Loader -->
 	<ItemGroup>
-		<PackageReference Include="UnityModManager" Version="0.27.2"/>
+		<PackageReference Include="UnityModManager" Version="0.32.4"/>
 	</ItemGroup>
 
 	<!-- Null Checking -->
@@ -28,6 +31,12 @@
 		<PackageReference Include="Microsoft.CSharp" Version="4.7.0"/>
 		<PackageReference Include="Nullable" Version="1.3.1" PrivateAssets="all"/>
 	</ItemGroup>
+
+	<ItemGroup>
+    <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild"
+    				  Version="0.4.3"
+        			  PrivateAssets="all" />
+  </ItemGroup>
 
 	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
 		<!-- Copy to build folder -->
