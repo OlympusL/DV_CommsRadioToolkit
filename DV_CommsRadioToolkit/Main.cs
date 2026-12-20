@@ -27,9 +27,7 @@ namespace DV_CommsRadioToolkit
 
             modEntry.OnGUI = OnGUI;
             modEntry.OnSaveGUI = OnSaveGUI;
-            modEntry.OnToggle = OnToggle;
-
-            return true;
+            return OnToggle(modEntry, true);
         }
 
         private static void OnGUI(UnityModManager.ModEntry modEntry)
