@@ -5,7 +5,6 @@ using UnityModManagerNet;
 
 namespace DV_CommsRadioToolkit
 {
-    [EnableReloading]
     public static class Main
     {
         public static UnityModManager.ModEntry? mod;
@@ -27,7 +26,7 @@ namespace DV_CommsRadioToolkit
 
             modEntry.OnGUI = OnGUI;
             modEntry.OnSaveGUI = OnSaveGUI;
-            return OnToggle(modEntry, true);
+            return ApplyPatches(modEntry);
         }
 
         private static void OnGUI(UnityModManager.ModEntry modEntry)
@@ -55,29 +54,21 @@ namespace DV_CommsRadioToolkit
             settings.Save();
         }
 
-        private static bool OnToggle(UnityModManager.ModEntry modEntry, bool value)
+        private static bool ApplyPatches(UnityModManager.ModEntry modEntry)
         {
             Harmony harmony = new Harmony(modEntry.Info.Id);
 
-            if (value)
-            {
-				try {
-					harmony.PatchAll();
-				}
-				catch (Exception e)
-				{
-					modEntry.Logger.LogException("[DV_CommsRadioToolkit] Failed to apply patches:", e);
-					harmony.UnpatchAll(modEntry.Info.Id);
-					return false;
-				}
-            }
-            else
-            {
-				// harmony.UnpatchAll(modEntry.Info.Id);
-				modEntry.Logger.Log("Cheese detected! This mod cannot be disabled at runtime!");
+			try {
+				harmony.PatchAll();
+				return true;
+			}
+			catch (Exception e)
+			{
+				modEntry.Logger.LogException("[DV_CommsRadioToolkit] Failed to apply patches:", e);
+				harmony.UnpatchAll(modEntry.Info.Id);
 				return false;
-            }
-            return true;
+			}
+
         }
 
         public static void DebugLog(Func<string> message)

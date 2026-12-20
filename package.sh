@@ -27,7 +27,11 @@ cd "$SCRIPT_ROOT"
 
 OUTPUT_DIRECTORY="$(realpath -m "$OUTPUT_DIRECTORY")"
 
-FILES_TO_INCLUDE=(info.json build/* LICENSE)
+FILES_TO_INCLUDE=(
+    info.json
+    build/DV_CommsRadioToolkit.dll
+    LICENSE
+)
 
 MOD_ID="$(jq -r '.Id' info.json)"
 MOD_VERSION="$(jq -r '.Version' info.json)"
