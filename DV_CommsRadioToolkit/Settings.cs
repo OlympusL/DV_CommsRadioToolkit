@@ -7,9 +7,9 @@ namespace DV_CommsRadioToolkit
         [Draw("Enable logging")]
         public bool enableLogging = false;
 
-        public bool DisableClearingBehaviour = false;
-        public bool DisableCrewVehicleSpawn = false;
-        public bool DisableDirectJunctionSwitchingBehaviour = false;
+		public bool DisableCrewVehicleSpawn => true;
+		public bool DisableClearingBehaviour => true;
+		public bool DisableDirectJunctionSwitchingBehaviour => true;
 
         public void Draw()
         {

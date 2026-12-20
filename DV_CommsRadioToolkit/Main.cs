@@ -11,9 +11,6 @@ namespace DV_CommsRadioToolkit
         public static UnityModManager.ModEntry? mod;
         public static Settings settings = new Settings();
 
-		public static bool DisableCrewVehicleSpawn => true;
-		public static bool DisableClearingBehaviour => true;
-		public static bool DisableDirectJunctionSwitchingBehaviour => true;
 
         static public bool Load(UnityModManager.ModEntry modEntry)
         {
@@ -49,8 +46,9 @@ namespace DV_CommsRadioToolkit
 			);
 			 UnityEngine.GUILayout.Toggle(
 				settings.DisableDirectJunctionSwitchingBehaviour,
-				"Disable direct `radio junction switching behaviour"
+				"Disable direct radio junction switching behaviour"
 			);
+			GUI.enabled = previousState;
             settings.Draw();
         }
 

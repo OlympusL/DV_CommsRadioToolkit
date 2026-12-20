@@ -1,6 +1,6 @@
 {
 	"Id": "DV_CommsRadioToolkit",
-	"Version": "1.0.0",
+	"Version": "1.0.1",
 	"DisplayName": "DV_CommsRadioToolkit",
 	"Author": "OlympusL",
 	"EntryMethod": "DV_CommsRadioToolkit.Main.Load",
